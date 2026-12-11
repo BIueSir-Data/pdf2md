@@ -53,3 +53,6 @@ tmp*/
 # Node (for the optional DSH bundle)
 node_modules/
 *.tgz
+
+# pytest tmp_path directories (can contain large generated fixtures)
+pytest-of-*/
