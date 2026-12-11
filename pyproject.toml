@@ -41,10 +41,10 @@ ocr = ["mineru>=4.4"]
 pdf2md = "pdf2md.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/BIueSir/pdf2md"
-Repository = "https://github.com/BIueSir/pdf2md"
-Issues = "https://github.com/BIueSir/pdf2md/issues"
-Changelog = "https://github.com/BIueSir/pdf2md/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/BIueSir-Data/pdf2md"
+Repository = "https://github.com/BIueSir-Data/pdf2md"
+Issues = "https://github.com/BIueSir-Data/pdf2md/issues"
+Changelog = "https://github.com/BIueSir-Data/pdf2md/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [

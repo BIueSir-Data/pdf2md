@@ -27,10 +27,10 @@
   ],
   "author": "pdf2md contributors",
   "license": "MIT",
-  "homepage": "https://github.com/BIueSir/pdf2md#the-dsh-skill",
+  "homepage": "https://github.com/BIueSir-Data/pdf2md#the-dsh-skill",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BIueSir/pdf2md.git"
+    "url": "git+https://github.com/BIueSir-Data/pdf2md.git"
   },
   "dsh": {
     "bundle": {
