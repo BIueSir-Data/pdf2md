@@ -57,9 +57,14 @@ cd pdf2md
 pip install -e . --group dev
 ```
 
-Requires Python 3.10+. The two dependencies are `pymupdf` and `pymupdf4llm`;
+Requires Python 3.11+. The two dependencies are `pymupdf` and `pymupdf4llm`;
 the ONNX layout and table models ship inside the wheel, so **conversion works
 fully offline**.
+
+> Python 3.10 is **not** supported: `pymupdf` 2.x requires 3.11+, and its layout
+> models are what make structured conversion work. The package declares
+> `requires-python = ">=3.11"` so pip refuses cleanly instead of failing later
+> with an unresolvable dependency.
 
 ---
 

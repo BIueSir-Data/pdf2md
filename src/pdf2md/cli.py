@@ -49,19 +49,31 @@ def run_info(target: Path) -> int:
 
 def _print_table(reports: list[Report]) -> None:
     width = 104
-    print(f"{'engine':<16} {'pages':>5} {'image':>8} {'markdown':>9} {'vs image':>9} {'sec':>6}  output")
+    # Engine labels can carry a long fallback reason; keep the grid readable by
+    # shortening the common ones and letting the column be wide enough.
+    def label(report: Report) -> str:
+        engine = report.engine
+        if engine.startswith("fallback-pymupdf (layout-lossy)"):
+            return "fallback (lossy)"
+        if engine.startswith("fallback-pymupdf"):
+            return "fallback"
+        if engine == "pymupdf4llm":
+            return "pymupdf4llm"
+        return engine[:22]
+
+    print(f"{'engine':<18} {'pages':>5} {'image':>8} {'markdown':>9} {'vs image':>9} {'sec':>6}  output")
     print("-" * width)
     for report in reports:
         if report.error:
-            print(f"{'ERROR':<16} {report.source.name}: {report.error}")
+            print(f"{'ERROR':<18} {report.source.name}: {report.error}")
             continue
         if report.skipped:
             name = report.output.name if report.output else ""
-            print(f"{'skipped':<16} {'':>5} {'':>8} {'':>9} {'':>9} {report.seconds:>6.1f}  "
+            print(f"{'skipped':<18} {'':>5} {'':>8} {'':>9} {'':>9} {report.seconds:>6.1f}  "
                   f"{name} (exists; use --force)")
             continue
         name = report.output.name if report.output else ""
-        print(f"{report.engine:<16} {report.info.pages:>5} {humanize(report.image_tokens):>8} "
+        print(f"{label(report):<18} {report.info.pages:>5} {humanize(report.image_tokens):>8} "
               f"{humanize(report.markdown_tokens):>9} "
               f"{ratio(report.markdown_tokens, report.image_tokens):>8.0%} "
               f"{report.seconds:>6.1f}  {name}")

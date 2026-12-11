@@ -53,6 +53,10 @@ First release.
   absent in a clean environment. The fixture now encodes its PNG with the
   standard library, and CI fails loudly when an undeclared dependency is
   importable.
+- **The package claimed Python 3.10 support it did not have.** `pymupdf` 2.x
+  requires Python 3.11+, so installing on 3.10 failed with an unresolvable
+  dependency rather than a clear message. `requires-python` is now `>=3.11` and
+  the CI matrix starts at 3.11.
 - `python scripts/run.py` (formerly `scripts/pdf2md.py`) no longer shadows the
   package it is trying to import.
 
