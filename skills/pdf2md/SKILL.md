@@ -102,6 +102,8 @@ grep -n "bipartite matching" <输出>/*.md
 pip install pdf2md-tokens
 ```
 
+需要 **Python 3.11+**（依赖的 pymupdf 2.x 不支持 3.10）。
+
 装完 `pdf2md --version` 验证。若命令不存在，用 `python -m pdf2md.cli` 代替。
 
 在本 skill 目录里可以直接用仓库源码跑，不必先安装：
