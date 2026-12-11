@@ -39,6 +39,16 @@ jobs:
       - name: Lint
         run: ruff check src tests
 
+      - name: Verify no undeclared test dependencies are importable
+        # Tests must run against the package's declared dependencies only.
+        # A test fixture that imports an undeclared package (Pillow, once) passes
+        # on a developer machine and fails in CI; this makes that failure explicit.
+        # numpy is intentionally absent: pymupdf pulls it in transitively.
+        run: >-
+          python -c "import importlib.util,sys;
+          bad=[m for m in ('PIL','pandas','torch','cv2','tensorflow') if importlib.util.find_spec(m)];
+          sys.exit('undeclared dependency present: '+str(bad)) if bad else print('test environment is minimal: OK')"
+
       - name: Verify the CLI entry point works
         run: pdf2md --version
 

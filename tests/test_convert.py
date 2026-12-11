@@ -101,10 +101,19 @@ class TestToMarkdown:
 class TestLayoutLossFallback:
     """The layout writer can silently discard body text on sparse pages.
 
-    Regression: converting a two-line PDF kept only the second line, and a
-    single-paragraph page produced an empty file. Both are content loss, which is
-    worse than losing structure, so the converter falls back to the raw text.
+    Regression: converting a two-line PDF kept only the second line, a
+    single-paragraph page produced an empty file, and a one-line PDF produced an
+    empty file. All three are content loss, which is worse than losing
+    structure, so the converter falls back to the raw text.
+
+    The single-line case is why the guard checks for *empty output* before it
+    compares sizes: a one-line page is only a few tokens, so a length-ratio
+    threshold alone lets it slip through and ship an empty file.
     """
+
+    def test_single_line_page_is_not_empty(self, one_line: Path) -> None:
+        result = to_markdown(one_line)
+        assert "Hello from the smoke test" in result.markdown
 
     def test_sparse_page_keeps_both_lines(self, sparse: Path) -> None:
         result = to_markdown(sparse)

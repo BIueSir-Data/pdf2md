@@ -129,6 +129,40 @@ def references_pdf(path: Path) -> Path:
     return path
 
 
+def _grey_png_bytes(width: int, height: int, bands: int = 12) -> bytes:
+    """Build a small greyscale PNG with horizontal bands, using only stdlib.
+
+    A PNG is a signature, an IHDR chunk, an IDAT chunk holding zlib-compressed
+    scanlines (each prefixed with a filter byte), and IEND. Encoding one by hand
+    keeps the test suite free of Pillow, which is not a project dependency —
+    importing it here made these tests pass on a developer machine and fail in
+    CI.
+    """
+    import struct
+    import zlib
+
+    raw = bytearray()
+    band_height = max(1, height // (bands * 2))
+    for y in range(height):
+        raw.append(0)                       # filter type: none
+        dark = (y // band_height) % 2 == 0
+        for _ in range(width):
+            value = 40 if dark else 248
+            raw.extend((value, value, value))
+
+    def chunk(tag: bytes, payload: bytes) -> bytes:
+        body = tag + payload
+        return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)   # 8-bit truecolour
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", header)
+        + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
+        + chunk(b"IEND", b"")
+    )
+
+
 def scanned_pdf(path: Path) -> Path:
     """A PDF whose page is one embedded raster image with no text layer.
 
@@ -136,24 +170,11 @@ def scanned_pdf(path: Path) -> Path:
     rectangle instead would not exercise the image-detection path, because
     PyMuPDF reports vector drawings separately from image blocks.
     """
-    import io
-
-    # Build a small raster "page" with Pillow, then embed it full-bleed.
-    from PIL import Image, ImageDraw
-
-    image = Image.new("RGB", (600, 800), (250, 250, 248))
-    draw = ImageDraw.Draw(image)
-    for row in range(12):
-        draw.rectangle(
-            [60, 80 + row * 50, 540, 80 + row * 50 + 14],
-            fill=(40, 40, 40),
-        )
-    buffer = io.BytesIO()
-    image.save(buffer, format="PNG")
+    png = _grey_png_bytes(600, 800)
 
     doc = pymupdf.open()
     page = doc.new_page(width=PAGE_W, height=PAGE_H)
-    page.insert_image(page.rect, stream=buffer.getvalue())
+    page.insert_image(page.rect, stream=png)
     doc.save(str(path))
     doc.close()
     return path
@@ -191,6 +212,20 @@ def sparse_pdf(path: Path) -> Path:
     page = doc.new_page(width=PAGE_W, height=PAGE_H)
     page.insert_text((72, 72), "Hello from the smoke test.", fontname="helv", fontsize=12)
     page.insert_text((72, 100), "A second line of body text.", fontname="helv", fontsize=12)
+    doc.save(str(path))
+    doc.close()
+    return path
+
+
+def one_line_pdf(path: Path) -> Path:
+    """A page with a single line of text.
+
+    The layout model returned an empty document for this, which is how the CI
+    wheel smoke test caught a real bug.
+    """
+    doc = pymupdf.open()
+    page = doc.new_page(width=PAGE_W, height=PAGE_H)
+    page.insert_text((72, 72), "Hello from the smoke test.", fontname="helv", fontsize=12)
     doc.save(str(path))
     doc.close()
     return path

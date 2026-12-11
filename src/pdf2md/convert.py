@@ -131,10 +131,23 @@ def _layout_lost_content(markdown: str, plain: str) -> bool:
 
     The layout model classifies text as body, header, footer, caption, and so
     on, and discards what it labels non-body. On sparse or unusual pages it can
-    over-trigger and return an empty document, or keep only one of several
-    lines. Comparing against the raw text layer catches those cases cheaply.
+    over-trigger and return nothing at all, or keep one of several lines.
+
+    Two rules, in order of importance:
+
+    1. **Empty layout output is always a failure** when the text layer has any
+       text. A one-line page produced an empty file this way; length-based
+       thresholds cannot catch it because the lost content is itself tiny.
+    2. Otherwise, compare sizes: the layout result must keep a reasonable share
+       of the text layer. The floor only applies to documents big enough for the
+       ratio to be meaningful.
     """
     from .tokens import estimate
+
+    has_layout = bool(markdown.strip())
+    has_plain = bool(plain.strip())
+    if has_plain and not has_layout:
+        return True
 
     plain_tokens = estimate(plain)
     if plain_tokens < LAYOUT_FLOOR_MIN_TOKENS:

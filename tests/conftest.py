@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from fixtures import (  # noqa: E402
     header_footer_pdf,
+    one_line_pdf,
     paragraph_pdf,
     references_pdf,
     scanned_pdf,
@@ -56,6 +57,11 @@ def table(tmp_path: Path) -> Path:
 @pytest.fixture
 def sparse(tmp_path: Path) -> Path:
     return sparse_pdf(tmp_path / "sparse.pdf")
+
+
+@pytest.fixture
+def one_line(tmp_path: Path) -> Path:
+    return one_line_pdf(tmp_path / "oneline.pdf")
 
 
 @pytest.fixture
