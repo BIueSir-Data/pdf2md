@@ -8,7 +8,7 @@ allowed-tools:
   - Grep
 metadata:
   trigger: 需要读取 PDF 内容；文档很长要先判断值不值得读；要在大批 PDF 里检索
-  source: https://github.com/OWNER/pdf2md
+  source: https://github.com/BIueSir/pdf2md
   revision: "2026-12-11"
 ---
 

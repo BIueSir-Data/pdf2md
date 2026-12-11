@@ -6,7 +6,7 @@ the fastest way to keep it useful is to keep changes focused and tested.
 ## Setting up
 
 ```console
-git clone https://github.com/OWNER/pdf2md.git
+git clone https://github.com/BIueSir/pdf2md.git
 cd pdf2md
 python -m venv .venv
 . .venv/bin/activate          # Windows: .venv\Scripts\activate

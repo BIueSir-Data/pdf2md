@@ -1,6 +1,6 @@
 # pdf2md — token-efficient PDF → Markdown for AI reading
 
-[![test](https://github.com/OWNER/pdf2md/actions/workflows/test.yml/badge.svg)](https://github.com/OWNER/pdf2md/actions/workflows/test.yml)
+[![test](https://github.com/BIueSir/pdf2md/actions/workflows/test.yml/badge.svg)](https://github.com/BIueSir/pdf2md/actions/workflows/test.yml)
 [![PyPI](https://img.shields.io/pypi/v/pdf2md-tokens)](https://pypi.org/project/pdf2md-tokens/)
 [![Python](https://img.shields.io/pypi/pyversions/pdf2md-tokens)](https://pypi.org/project/pdf2md-tokens/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -52,7 +52,7 @@ pip install pdf2md-tokens
 Or from a clone, for development:
 
 ```console
-git clone https://github.com/OWNER/pdf2md.git
+git clone https://github.com/BIueSir/pdf2md.git
 cd pdf2md
 pip install -e . --group dev
 ```
