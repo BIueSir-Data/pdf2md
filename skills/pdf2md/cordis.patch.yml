@@ -1,0 +1,5 @@
+# Registers the pdf2md skill with the harness.
+- insert:
+    - id: pdf2md-skill
+      name: 'pdf2md-skill'
+      config: {}

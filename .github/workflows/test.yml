@@ -1,0 +1,95 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest ruff
+
+      - name: Lint
+        run: ruff check src tests
+
+      - name: Verify the CLI entry point works
+        run: pdf2md --version
+
+      - name: Test
+        run: pytest -q
+
+  package:
+    name: build and smoke-test the wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Install from the wheel into a clean environment
+        run: |
+          python -m venv /tmp/clean
+          . /tmp/clean/bin/activate
+          pip install dist/*.whl
+
+      - name: Smoke test the installed wheel
+        run: |
+          . /tmp/clean/bin/activate
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, sys, tempfile
+
+          # Generate a minimal PDF with the installed package's own dependency.
+          import pymupdf
+
+          tmp = Path(tempfile.mkdtemp())
+          pdf = tmp / "smoke.pdf"
+          doc = pymupdf.open()
+          page = doc.new_page()
+          page.insert_text((72, 72), "Hello from the smoke test.", fontsize=12)
+          doc.save(str(pdf))
+          doc.close()
+
+          out = tmp / "out"
+          subprocess.run(
+              ["pdf2md", "md", str(pdf), "-o", str(out)],
+              check=True,
+          )
+          produced = (out / "smoke.md").read_text(encoding="utf-8")
+          assert "Hello from the smoke test" in produced, produced
+          print("wheel smoke test passed")
+          PY

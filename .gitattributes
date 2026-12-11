@@ -1,0 +1,12 @@
+# Normalize line endings so Windows and Linux contributors produce the same diff.
+* text=auto eol=lf
+
+# Windows-only helper keeps its CRLF so cmd.exe parses it reliably.
+*.bat text eol=crlf
+
+# Binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.whl binary
+*.tgz binary

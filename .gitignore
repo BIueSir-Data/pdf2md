@@ -1,0 +1,55 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Conversion output (contains copyrighted document text; never commit)
+md_out/
+papers_md/
+out/
+*_chunks/
+*.digest.md
+index.md
+
+# Local documents
+*.pdf
+!docs/**/*.pdf
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test scratch (scripts using tempfile.mkdtemp leave these when a run aborts)
+tmp*/
+.venv-test/
+
+# Node (for the optional DSH bundle)
+node_modules/
+*.tgz

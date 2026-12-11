@@ -1,0 +1,40 @@
+{
+  "name": "pdf2md-skill",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness bundle: teaches an agent to convert PDFs to token-efficient Markdown before reading them.",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "SKILL.md",
+    "scripts"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "skill",
+    "pdf",
+    "markdown",
+    "tokens"
+  ],
+  "author": "pdf2md contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/OWNER/pdf2md#the-dsh-skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/pdf2md.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
